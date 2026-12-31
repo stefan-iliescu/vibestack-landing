@@ -1,316 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stockwise - Automated Reorder Software for Shopify</title>
-  <meta name="description" content="Stockwise automatically monitors your Shopify inventory, forecasts what to reorder, and creates the purchase order for you. Install free, 30 day trial.">
-  <meta property="og:title" content="Stockwise - Automated Reorder Software for Shopify">
-  <meta property="og:description" content="Stockwise automatically monitors your Shopify inventory, forecasts what to reorder, and creates the purchase order for you.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://vibestackapp.com/">
-  <meta property="og:image" content="https://vibestackapp.com/logo.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Stockwise - Automated Reorder Software for Shopify">
-  <meta name="twitter:description" content="Stockwise automatically monitors your Shopify inventory, forecasts what to reorder, and creates the purchase order for you.">
-  <meta name="twitter:image" content="https://vibestackapp.com/logo.png">
-  <link rel="icon" type="image/png" href="/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --black: #0f0f0f; --white: #fafafa; --gray: #6b6b6b; --light: #f0ede8; --purple: #7C3AED; --border: #e0dbd3; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--black); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; background: rgba(250,250,250,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-    .logo-link { text-decoration: none; display: flex; align-items: center; gap: 10px; }
-    .logo-img { width: 32px; height: 32px; border-radius: 7px; display: block; }
-    .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
-    .logo-primary { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; letter-spacing: -0.3px; color: var(--black); }
-    .logo-sub { font-size: 10px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray); margin-top: 2px; }
-    .nav-link { font-size: 14px; color: var(--gray); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
-    .nav-link:hover { color: var(--black); }
-    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px 48px 80px; max-width: 1100px; margin: 0 auto; animation: fadeUp 0.9s ease forwards 0.2s; }
-    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(42px, 6vw, 80px); font-weight: 600; line-height: 1.1; letter-spacing: -1.5px; color: var(--black); max-width: 800px; margin-bottom: 32px; }
-    .hero h1 em { font-style: italic; color: var(--gray); }
-    .hero p { font-size: 18px; font-weight: 300; color: var(--gray); max-width: 560px; line-height: 1.7; margin-bottom: 48px; }
-    .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-    .btn-primary { display: inline-block; padding: 14px 28px; background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; letter-spacing: 0.02em; transition: opacity 0.2s; }
-    .btn-primary:hover { opacity: 0.8; }
-    .btn-ghost { display: inline-block; padding: 14px 28px; border: 1px solid var(--border); color: var(--black); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; text-decoration: none; letter-spacing: 0.02em; transition: border-color 0.2s; }
-    .btn-ghost:hover { border-color: var(--black); }
-    .divider { border: none; border-top: 1px solid var(--border); margin: 0 48px; }
-    section { max-width: 1100px; margin: 0 auto; padding: 100px 48px; }
-    .section-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple); margin-bottom: 48px; }
-    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
-    .problem-grid h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 44px); font-weight: 600; line-height: 1.2; letter-spacing: -0.5px; color: var(--black); }
-    .problem-grid h2 em { font-style: italic; color: var(--gray); }
-    .problem-text { font-size: 16px; font-weight: 300; color: var(--gray); line-height: 1.8; }
-    .problem-list { list-style: none; margin-top: 24px; }
-    .problem-list li { font-size: 16px; font-weight: 300; color: var(--gray); line-height: 1.8; padding-left: 20px; position: relative; margin-bottom: 10px; }
-    .problem-list li::before { content: ''; position: absolute; left: 0; top: 11px; width: 4px; height: 4px; border-radius: 50%; background: var(--purple); }
-    .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 8px; }
-    .pipeline-step { border-top: 2px solid var(--purple); padding-top: 20px; }
-    .pipeline-step .num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; color: var(--purple); margin-bottom: 12px; }
-    .pipeline-step h4 { font-size: 15px; font-weight: 500; margin-bom: 8px; }
-    .pipeline-step p { font-size: 14px; font-weight: 300; color: var(--gray); line-height: 1.7; }
-    .product-card { background: var(--light); padding: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-    .product-label { font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple); margin-bottom: 20px; }
-    .product-card h3 { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 600; letter-spacing: -0.5px; color: var(--black); margin-bottom: 20px; }
-    .product-card p { font-size: 16px; font-weight: 300; color: var(--gray); line-height: 1.8; margin-bottom: 32px; }
-    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .feature-list li { font-size: 14px; font-weight: 400; color: var(--black); display: flex; align-items: flex-start; gap: 12px; }
-    .feature-list li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--purple); flex-shrink: 0; margin-top: 8px; }
-    .feature-list strong { font-weight: 500; }
-    .faq-teaser { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 48px; }
-    .faq-teaser-item { padding: 24px; border: 1px solid var(--border); text-decoration: none; color: var(--black); transition: border-color 0.2s; display: block; }
-    .faq-teaser-item:hover { border-color: var(--purple); }
-    .faq-teaser-q { font-size: 15px; font-weight: 500; margin-bottom: 8px; }
-    .faq-teaser-a { font-size: 14px; font-weight: 300; color: var(--gray); line-height: 1.6; }
-    .seo-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 48px; }
-    .seo-link { padding: 20px 24px; border: 1px solid var(--border); text-decoration: none; color: var(--black); transition: border-color 0.2s; }
-    .seo-link:hover { border-color: var(--purple); }
-    .seo-link-tag { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple); margin-bottom: 8px; }
-    .seo-link-title { font-size: 15px; font-weight: 500; }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
-    .about-grid h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3vw, 40px); font-weight: 600; line-height: 1.2; letter-spacing: -0.5px; color: var(--black); }
-    .about-text { font-size: 16px; font-weight: 300; color: var(--gray); line-height: 1.8; }
-    .about-text p + p { margin-top: 20px; }
-    .contact { background: var(--black); padding: 100px 48px; text-align: center; }
-    .contact h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 48px); font-weight: 600; letter-spacing: -0.5px; color: var(--white); margin-bottom: 20px; }
-    .contact p { font-size: 16px; font-weight: 300; color: rgba(250,250,250,0.5); margin-bottom: 40px; }
-    .contact a.btn-white { display: inline-block; padding: 14px 32px; background: var(--white); color: var(--black); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; transition: opacity 0.2s; }
-    .contact a.btn-white:hover { opacity: 0.85; }
-    footer { padding: 32px 48px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); }
-    footer .logo-img { width: 26px; height: 26px; }
-    footer .logo-primary { font-size: 15px; }
-    footer p { font-size: 13px; color: var(--gray); }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-    @media (max-width: 768px) {
-      nav { padding: 16px 24px; }
-      .hero { padding: 100px 24px 60px; }
-      section { padding: 60px 24px; }
-      .divider { margin: 0 24px; }
-      .problem-grid, .about-grid { grid-template-columns: 1fr; gap: 40px; }
-      .pipeline { grid-template-columns: 1fr 1fr; gap: 24px; }
-      .product-card { grid-template-columns: 1fr; padding: 40px 24px; gap: 40px; }
-      .contact { padding: 80px 24px; }
-      footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
-    }
-  </style>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0YXXYEN7YX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-0YXXYEN7YX');
-
-    document.addEventListener('click', function (e) {
-      var link = e.target.closest('a[href*="apps.shopify.com"]');
-      if (link) {
-        var url = new URL(link.href);
-        var campaign = url.searchParams.get('utm_campaign') || 'unknown';
-        gtag('event', 'install_click', {
-          campaign: campaign,
-          page_path: window.location.pathname,
-        });
-      }
-    });
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockwise: Reorder Forecasting and Purchase Orders for Shopify</title>
+<meta name="description" content="Stockwise forecasts when each product will run out and drafts the purchase order for your supplier. For Shopify stores. 30-day free trial.">
+<link rel="canonical" href="https://vibestackapp.com/">
+<meta property="og:title" content="Stockwise: Reorder Forecasting and Purchase Orders for Shopify">
+<meta property="og:description" content="Stockwise forecasts when each product will run out and drafts the purchase order for your supplier. For Shopify stores. 30-day free trial.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vibestackapp.com/">
+<meta property="og:image" content="https://vibestackapp.com/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="preload" href="libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0YXXYEN7YX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0YXXYEN7YX');</script>
 </head>
 <body>
-  <nav>
-    <a href="/" class="logo-link">
-      <img src="/logo.png" alt="Stockwise" class="logo-img">
-      <span class="logo-text">
-        <span class="logo-primary">Stockwise Reorder Solutions</span>
-        <span class="logo-sub">by VibeStack</span>
-      </span>
-    </a>
-    <a href="mailto:stefan@vibestackapp.com" class="nav-link">Get in touch</a>
-  </nav>
+<div class="top"><div class="wrap">
+<a class="brand" href="/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#1f35b5" d="M0 0h32v32H0z"/><path fill="#fff" d="M5 9h4v17H5zM11 15h4v11h-4zM17 21h4v5h-4z"/><path fill="#f8bccb" d="M23 6h4v20h-4z"/></svg>Stockwise</a>
+<nav aria-label="Main"><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="faq.html">FAQ</a><a href="partners.html">Partners</a><a href="mailto:stefan@stockwisereorder.com">Contact</a><a class="btn" href="https://apps.shopify.com/vibe-stack-ai-back-office?utm_source=stockwisereorder&amp;utm_medium=website&amp;utm_campaign=homepage">Install on Shopify</a></nav>
+</div></div>
+<main>
+<div class="hero"><div class="wrap">
+<div>
+<h1>Know what to reorder before the shelf is empty</h1>
+<p class="lede">Stockwise reads your Shopify sales, works out when each product will run out, and fills in the purchase order for your supplier. You check it and send it.</p>
+<div class="act"><a class="btn" href="https://apps.shopify.com/vibe-stack-ai-back-office?utm_source=stockwisereorder&amp;utm_medium=website&amp;utm_campaign=homepage">Start the 30-day free trial</a><a href="https://www.youtube.com/watch?v=i01cZM8XdyI">Watch the demo</a></div>
+<p class="terms">$29.99 a month after the trial. No setup fee.</p>
+</div>
+<div class="po"><div class="sheet">
+<header><b>What to reorder</b><span>Example store</span></header>
+<div class="lead"><label for="leadtime"><span>How long does your supplier take?</span><output id="leadout" for="leadtime">14 days</output></label><input type="range" id="leadtime" min="3" max="60" value="14"></div>
+<table><thead><tr><th scope="col">Product</th><th scope="col">In stock</th><th scope="col">Days left</th><th scope="col">Order</th></tr></thead>
+<tbody id="lines">
+<tr data-stock="22" data-perday="4.1"><td>Cedar candle</td><td>22</td><td class="low">5</td><td>188</td></tr>
+<tr data-stock="48" data-perday="3.2"><td>Linen tea towel</td><td>48</td><td>15</td><td>116</td></tr>
+<tr data-stock="140" data-perday="5"><td>Stoneware mug</td><td>140</td><td>28</td><td class="wait">in 7 days</td></tr>
+<tr data-stock="96" data-perday="0.9"><td>Enamel pot</td><td>96</td><td>106</td><td class="wait">in 85 days</td></tr>
+</tbody></table>
+<footer><span id="linecount">2 products to order now</span><span id="unitcount">304 units</span></footer>
+<p class="note">Try the slider. Each quantity covers the lead time, 7 safety days and the next 30 days of sales. In the app, you set all three.</p>
+</div></div>
+</div></div>
 
-  <div class="hero">
-    <h1>Reordering,<br>fully <em>automated.</em></h1>
-    <p>Stockwise continuously monitors your sales and inventory, forecasts what's about to run out, drafts the purchase order for you, and updates your Shopify inventory the moment it arrives. No spreadsheets, no manual stock checks.</p>
-    <div class="hero-actions">
-      <a href="https://apps.shopify.com/vibe-stack-ai-back-office?utm_source=vibestackapp&utm_medium=website&utm_campaign=homepage" class="btn-primary" target="_blank">Install on Shopify - Free 30-day trial</a>
-      <a href="mailto:stefan@vibestackapp.com" class="btn-ghost">Get in touch</a>
-    </div>
-  </div>
 
-  <hr class="divider">
 
-  <section>
-    <p class="section-tag">Sound familiar?</p>
-    <div class="problem-grid">
-      <h2>You're running a store,<br>not a <em>spreadsheet.</em></h2>
-      <div class="problem-text">
-        <p>Most merchants find out they're out of stock the same way: a customer messages asking where their order is, or a bestseller quietly goes to zero mid sale.</p>
-        <ul class="problem-list">
-          <li>You're checking stock levels manually, product by product, hoping you catch the ones about to run out</li>
-          <li>You've over ordered before and had cash sitting in inventory you didn't need for months</li>
-          <li>You don't have a clean way to turn "we're low on this" into an actual purchase order</li>
-          <li>If you sell in more than one store or channel, you're updating stock counts by hand across each one</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+<section class="sec shots"><div class="wrap">
+<h2>What you'll see after you install it</h2>
+<div class="shot"><img src="app-dashboard.jpg" width="1030" height="582" alt="Stockwise dashboard listing products with stock, sales velocity, days left, stockout date and status"><div><h3>Your stock, in one table</h3><p>Stock on hand, sales per day, days left and the run-out date for your products.</p></div></div>
+<div class="shot flip"><img src="app-import.jpg" width="1037" height="482" alt="Import offline sales screen with CSV upload instructions"><div><h3>All your sales, not just Shopify's</h3><p>Sell at markets, in a shop or wholesale? Upload those sales as a CSV and they count in the forecast too.</p></div></div>
+<p class="fine">Screenshots from a test store.</p>
+</div></section>
 
-  <hr class="divider">
+<section class="sec run" id="how"><div class="wrap">
+<h2>“Sold out” is a bad time to find out</h2>
+<p class="intro">By then, your supplier is still weeks away. Stockwise keeps the numbers up to date. You decide what to buy, and nothing goes to a supplier until you send it.</p>
+<div class="chart" role="img" aria-label="Stock falls as sales come in. Stockwise forecasts the run-out date, the order goes out before it, and stock jumps back up when the delivery arrives.">
+<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+<path stroke="#8492e6" d="M0 38H100"/><path stroke="#5565c9" d="M25 0V38M50 0V38M75 0V38"/>
+<path stroke="#fff" stroke-width="4" d="M0 6H3V7H7V9H11V10H14V11H18V13H22V14.700H25"/>
+<path stroke="#fff" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round" d="M25 14.700L75 32"/>
+<path stroke="#f8bccb" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round" d="M75 32L92.300 38"/>
+<path stroke="#ffe36e" stroke-width="4" d="M75 32V8H79V9.500H84V11H89V13H94V14.500H100"/>
+</svg>
+<span style="left:26%;top:0">Today</span><span style="left:51%;top:0">Order goes out</span><span style="left:76.500%;top:0;color:#ffe36e">Delivery arrives</span><span style="right:0;bottom:-1px;transform:translateY(100%);color:#f8bccb;text-align:right">Would have run out here</span>
+</div>
+<ol class="steps">
+<li><h3>Sales are tracked</h3><p>Every sale and every inventory change in your store is picked up as it happens.</p></li>
+<li><h3>The run-out date is forecast</h3><p>You get a stockout date and a reorder quantity for each product, based on how fast it sells.</p></li>
+<li><h3>The order is filled in</h3><p>Click Create PO and the product and quantity are already there. Check it, then email it to your supplier.</p></li>
+<li><h3>The delivery is counted in</h3><p>Mark the order received and your Shopify inventory updates. No recount.</p></li>
+</ol>
+</div></section>
 
-  <section>
-    <p class="section-tag">How the automation works</p>
-    <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(24px, 3.5vw, 40px); font-weight: 600; letter-spacing: -0.5px; margin-bottom: 24px; max-width: 700px;">The entire reorder process, running in the background.</h2>
-    <p style="font-size: 16px; font-weight: 300; color: var(--gray); max-width: 620px; line-height: 1.8;">You don't check dashboards to catch problems. Stockwise catches them and hands you a finished action.</p>
-    <div class="pipeline">
-      <div class="pipeline-step">
-        <p class="num">01</p>
-        <h4>Constant monitoring</h4>
-        <p>Every sale and every inventory change across your store is tracked continuously, in real time.</p>
-      </div>
-      <div class="pipeline-step">
-        <p class="num">02</p>
-        <h4>Model driven forecasting</h4>
-        <p>A forecasting model turns that data into a real stockout date and reorder quantity per product, not a guess.</p>
-      </div>
-      <div class="pipeline-step">
-        <p class="num">03</p>
-        <h4>Automated reports and POs</h4>
-        <p>Stockwise emails you the forecast and drafts the purchase order, ready to send to your supplier.</p>
-      </div>
-      <div class="pipeline-step">
-        <p class="num">04</p>
-        <h4>Auto-synced on arrival</h4>
-        <p>Mark a PO received and your Shopify inventory updates automatically. No manual recount.</p>
-      </div>
-    </div>
-  </section>
+<section class="sec" id="features"><div class="wrap">
+<h2>Also included</h2>
+<dl class="feat">
+<div><dt>Several stores, one stock count</dt><dd>Connect more Shopify stores and keep their stock level. No charge per store.</dd></div>
+<div><dt>Supplier terms</dt><dd>Set a lead time, a minimum order and a safety buffer for each product.</dd></div>
+<div><dt>Sales trends</dt><dd>Compare this week with last week, last month or last year before you commit.</dd></div>
+<div><dt>Purchase orders by email or PDF</dt><dd>Edit quantities and costs if the delivery doesn't match the order.</dd></div>
+<div><dt>Reports by email</dt><dd>Send the forecast to your inbox as a file you can open in Excel.</dd></div>
+<div><dt>Early warnings</dt><dd>Products are flagged at 7, 30 or 365 days of stock left.</dd></div>
+</dl>
+</div></section>
 
-  <hr class="divider">
+<section class="price" id="pricing"><div class="wrap">
+<blockquote><p>“You offer what most small businesses would spend thousands of dollars to build custom, for a small monthly fee.”</p><footer>A small merchant, talking with Stefan</footer></blockquote>
+<div class="bill"><p><span>Having it custom built</span><b>Thousands of dollars</b></p><p><span>Stockwise</span><b>$29.99 a month</b></p></div>
+<div class="try"><p class="big">Try it on your own store for 30 days. One plan, everything included. Cancel from your Shopify admin at any time.</p><a class="btn" href="https://apps.shopify.com/vibe-stack-ai-back-office?utm_source=stockwisereorder&amp;utm_medium=website&amp;utm_campaign=homepage">Install on Shopify</a></div>
+</div></section>
 
-  <section>
-    <p class="section-tag">What Stockwise actually does for you</p>
-    <div class="product-card">
-      <div>
-        <p class="product-label">Available now on Shopify · $29.99/month · 30-day free trial</p>
-        <h3>Stockwise Reorder Solutions</h3>
-        <p>Install it and within 5 minutes you'll see exactly which products are about to stock out, how many days you have left, and what to order to cover you until your next delivery arrives.</p>
-        <a href="https://apps.shopify.com/vibe-stack-ai-back-office?utm_source=vibestackapp&utm_medium=website&utm_campaign=homepage" class="btn-primary" style="background: var(--purple);" target="_blank">Install free on Shopify</a>
-      </div>
-      <ul class="feature-list">
-        <li><span><strong>Stockout predictions</strong> - See exactly how many days of stock remain per product, today</span></li>
-        <li><span><strong>Demand forecasting</strong> - A reorder quantity that accounts for your lead time and a safety buffer</span></li>
-        <li><span><strong>Automated purchase orders</strong> - Drafted from your forecast, ready to send with one click</span></li>
-        <li><span><strong>Auto-synced receiving</strong> - Mark a PO received and your Shopify inventory updates automatically</span></li>
-        <li><span><strong>Multi-store inventory sync</strong> - Connect additional Shopify stores and keep stock in sync, no extra charge per store</span></li>
-        <li><span><strong>Sales trend analysis</strong> - See if a product is speeding up or slowing down before you commit to an order</span></li>
-        <li><span><strong>Offline sales import</strong> - Blend in-person and Shopify sales so your forecast reflects everywhere you sell</span></li>
-        <li><span><strong>Early warning alerts</strong> - Critical (7 days or less), Warning (30 days or less), and Watch (365 days or less)</span></li>
-      </ul>
-    </div>
-  </section>
+<section class="sec" id="access"><div class="wrap two">
+<div><h2>What Stockwise can touch in your store</h2><p style="margin-top:16px"><a href="privacy.html">Read the privacy page</a></p></div>
+<dl class="acc">
+<div><dt>It reads</dt><dd>Your products, stock levels and the past year of orders.</dd></div>
+<div><dt>It changes</dt><dd>Stock counts, and only when you mark a purchase order received or when you've connected stores to stay in sync.</dd></div>
+<div><dt>It saves from each order</dt><dd>The order number, date, products and quantities. Your customers' names, emails and addresses are not saved.</dd></div>
+<div><dt>It never does on its own</dt><dd>Send anything to a supplier. You press the button.</dd></div>
+</dl>
+</div></section>
 
-  <hr class="divider">
 
-  <section>
-    <p class="section-tag">Frequently asked questions</p>
-    <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(24px, 3vw, 36px); font-weight: 600; letter-spacing: -0.5px; margin-bottom: 16px;">Common questions, answered.</h2>
-    <p style="font-size: 16px; font-weight: 300; color: var(--gray); max-width: 520px; line-height: 1.8;">A few of the things merchants ask before installing.</p>
-    <div class="faq-teaser">
-      <a href="/faq.html#how-forecasting-works" class="faq-teaser-item">
-        <p class="faq-teaser-q">How does the forecasting actually work?</p>
-        <p class="faq-teaser-a">Based on your real sales velocity, lead time, and a safety buffer you control.</p>
-      </a>
-      <a href="/faq.html#multi-store" class="faq-teaser-item">
-        <p class="faq-teaser-q">Can I connect more than one store?</p>
-        <p class="faq-teaser-a">Yes, additional stores sync inventory automatically at no extra charge.</p>
-      </a>
-      <a href="/faq.html#pos-required" class="faq-teaser-item">
-        <p class="faq-teaser-q">Do I need Shopify POS to use this?</p>
-        <p class="faq-teaser-a">No, and you can import offline sales data even without it.</p>
-      </a>
-      <a href="/faq.html#pricing" class="faq-teaser-item">
-        <p class="faq-teaser-q">What does it cost?</p>
-        <p class="faq-teaser-a">$29.99 per month, with a 30 day free trial, no setup fee.</p>
-      </a>
-    </div>
-    <div style="margin-top: 24px;">
-      <a href="/faq.html" class="btn-ghost">View all FAQs</a>
-    </div>
-  </section>
+<section class="sec"><div class="wrap two">
+<h2>Hi, I'm Stefan.<br>I built Stockwise.</h2>
+<div class="me"><p class="big">At Amazon I built AI software for Alexa and enterprise software for Amazon Fashion. One talks to shoppers. The other keeps the business running behind them.</p>
+<p>Stockwise is the second kind, sized for a small store. Big retailers have whole teams deciding what to reorder and when. Most shops have one person and a spreadsheet.</p>
+<p>I answer support emails myself, from Boston. If you'd like to know whether Stockwise fits your store, ask me.</p>
+<p><a class="mail" href="mailto:stefan@stockwisereorder.com">stefan@stockwisereorder.com</a></p></div>
+</div></section>
 
-  <hr class="divider">
+<section class="sec alt"><div class="wrap">
+<h2>Before you decide</h2>
+<div class="guides three">
+<div><h3>Common questions</h3><ul class="links">
+<li><a href="faq.html#how-forecasting-works">How does the forecasting work?</a></li>
+<li><a href="faq.html#multi-store">Can I connect more than one store?</a></li>
+<li><a href="faq.html#pos-required">Do I need Shopify POS?</a></li>
+<li><a href="faq.html">All questions</a></li></ul></div>
+<div><h3>Managing stock on Shopify</h3><ul class="links">
+<li><a href="how-to-calculate-reorder-quantity-shopify.html">Reorder quantity formula and free calculator</a></li>
+<li><a href="best-stocky-alternatives.html">Best Stocky alternatives</a></li>
+<li><a href="shopify-inventory-forecasting-offline-pos.html">Forecasting when you don't use Shopify POS</a></li>
+<li><a href="shopify-multi-store-inventory-sync.html">Syncing inventory across several stores</a></li></ul></div>
+<div><h3>How Stockwise compares</h3><ul class="links">
+<li><a href="stockwise-vs-stockie.html">Stockwise vs Stockie</a></li>
+<li><a href="stockwise-vs-prediko.html">Stockwise vs Prediko</a></li>
+<li><a href="stockwise-vs-assisty.html">Stockwise vs Assisty</a></li>
+<li><a href="stockwise-vs-inventory-planner.html">Stockwise vs Inventory Planner</a></li></ul></div>
+</div></div></section>
 
-  <section>
-    <p class="section-tag">Learn more</p>
-    <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(24px, 3vw, 36px); font-weight: 600; letter-spacing: -0.5px; margin-bottom: 16px;">Guides and comparisons</h2>
-    <p style="font-size: 16px; font-weight: 300; color: var(--gray); max-width: 520px; line-height: 1.8;">Everything you need to make the right inventory management decision for your Shopify store.</p>
-    <div class="seo-links">
-      <a href="/best-stocky-alternatives.html" class="seo-link">
-        <p class="seo-link-tag">Guide</p>
-        <p class="seo-link-title">Best Stocky alternatives for Shopify</p>
-      </a>
-      <a href="/shopify-inventory-forecasting-offline-pos.html" class="seo-link">
-        <p class="seo-link-tag">Guide</p>
-        <p class="seo-link-title">Shopify inventory forecasting for stores not using Shopify POS</p>
-      </a>
-      <a href="/how-to-calculate-reorder-quantity-shopify.html" class="seo-link">
-        <p class="seo-link-tag">Guide</p>
-        <p class="seo-link-title">How to calculate reorder quantity in Shopify</p>
-      </a>
-      <a href="/shopify-multi-store-inventory-sync.html" class="seo-link">
-        <p class="seo-link-tag">Feature Guide</p>
-        <p class="seo-link-title">Sync inventory across multiple Shopify stores</p>
-      </a>
-      <a href="/stockwise-vs-stockie.html" class="seo-link">
-        <p class="seo-link-tag">Comparison</p>
-        <p class="seo-link-title">Stockwise vs Stockie</p>
-      </a>
-      <a href="/stockwise-vs-prediko.html" class="seo-link">
-        <p class="seo-link-tag">Comparison</p>
-        <p class="seo-link-title">Stockwise vs Prediko</p>
-      </a>
-      <a href="/stockwise-vs-assisty.html" class="seo-link">
-        <p class="seo-link-tag">Comparison</p>
-        <p class="seo-link-title">Stockwise vs Assisty</p>
-      </a>
-      <a href="/stockwise-vs-inventory-planner.html" class="seo-link">
-        <p class="seo-link-tag">Comparison</p>
-        <p class="seo-link-title">Stockwise vs Inventory Planner</p>
-      </a>
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <section>
-    <p class="section-tag">About</p>
-    <div class="about-grid">
-      <h2>Built by someone who has run into this problem firsthand.</h2>
-      <div class="about-text">
-        <p>VibeStack was founded after a decade working at the intersection of product, operations, and emerging technology, including three years at venture backed companies serving small and medium businesses.</p>
-        <p>The pattern kept repeating. The merchants who needed good tooling the most were the ones least likely to get it built for them. Stockwise is the first product built to close that gap directly.</p>
-        <p>If you're a merchant dealing with any of the problems above, or an operator or investor who wants to talk shop, reach out.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="contact">
-    <h2>Let's talk.</h2>
-    <p>Merchants, operators, investors, all welcome.</p>
-    <a href="mailto:stefan@vibestackapp.com" class="btn-white">stefan@vibestackapp.com</a>
-  </div>
-
-  <footer>
-    <a href="/" class="logo-link">
-      <img src="/logo.png" alt="Stockwise" class="logo-img">
-      <span class="logo-text">
-        <span class="logo-primary">Stockwise Reorder Solutions</span>
-      </span>
-    </a>
-    <p>&copy; 2026 VibeStack. All rights reserved.</p>
-  </footer>
+</main>
+<footer class="bottom"><div class="wrap">
+<div><a class="brand" href="/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#1f35b5" d="M0 0h32v32H0z"/><path fill="#fff" d="M5 9h4v17H5zM11 15h4v11h-4zM17 21h4v5h-4z"/><path fill="#f8bccb" d="M23 6h4v20h-4z"/></svg>Stockwise</a><p>Reorder forecasting and purchase orders for Shopify stores.<br>Boston, Massachusetts</p><p><a href="mailto:stefan@stockwisereorder.com">stefan@stockwisereorder.com</a></p></div>
+<ul><li><a href="faq.html">FAQ</a></li><li><a href="how-to-calculate-reorder-quantity-shopify.html">Reorder calculator</a></li><li><a href="best-stocky-alternatives.html">Stocky alternatives</a></li><li><a href="shopify-inventory-forecasting-offline-pos.html">Offline sales guide</a></li><li><a href="shopify-multi-store-inventory-sync.html">Multi-store sync</a></li></ul>
+<ul><li><a href="partners.html">Partners</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="stockwise-vs-stockie.html">vs Stockie</a></li><li><a href="stockwise-vs-prediko.html">vs Prediko</a></li><li><a href="stockwise-vs-assisty.html">vs Assisty</a></li><li><a href="stockwise-vs-inventory-planner.html">vs Inventory Planner</a></li></ul>
+<p class="legal">© 2026 Stockwise Reorder Solutions</p>
+</div></footer>
+<script src="site.js"></script>
 </body>
 </html>

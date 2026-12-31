@@ -1,176 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stockwise vs Inventory Planner: Shopify Inventory Forecasting Comparison</title>
-  <meta name="description" content="Comparing Stockwise and Inventory Planner for Shopify. See which inventory forecasting app is right for your store size and budget.">
-  <link rel="icon" type="image/png" href="/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --black: #0f0f0f; --white: #fafafa; --gray: #6b6b6b; --light: #f0ede8; --purple: #7C3AED; --border: #e0dbd3; }
-    body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--black); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; background: rgba(250,250,250,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-    .logo-link { text-decoration: none; display: flex; align-items: center; gap: 10px; }
-    .logo-img { width: 32px; height: 32px; border-radius: 7px; display: block; }
-    .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
-    .logo-primary { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; letter-spacing: -0.3px; color: var(--black); }
-    .logo-sub { font-size: 10px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray); margin-top: 2px; }
-    .nav-link { font-size: 14px; color: var(--gray); text-decoration: none; }
-    .page-hero { padding: 160px 48px 80px; max-width: 800px; margin: 0 auto; }
-    .page-hero .tag { font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple); margin-bottom: 24px; }
-    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(32px, 5vw, 56px); font-weight: 600; line-height: 1.1; letter-spacing: -1px; margin-bottom: 24px; }
-    .page-hero p { font-size: 18px; font-weight: 300; color: var(--gray); line-height: 1.7; margin-bottom: 40px; }
-    .btn-primary { display: inline-block; padding: 14px 28px; background: var(--purple); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; transition: opacity 0.2s; }
-    .btn-primary:hover { opacity: 0.85; }
-    .content { max-width: 800px; margin: 0 auto; padding: 0 48px 100px; }
-    .content h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 3vw, 36px); font-weight: 600; letter-spacing: -0.5px; margin: 60px 0 20px; }
-    .content p { font-size: 16px; font-weight: 300; color: var(--gray); line-height: 1.8; margin-bottom: 20px; }
-    .content ul { list-style: none; margin-bottom: 20px; }
-    .content ul li { font-size: 16px; font-weight: 300; color: var(--gray); line-height: 1.8; padding-left: 20px; position: relative; margin-bottom: 8px; }
-    .content ul li::before { content: ''; position: absolute; left: 0; top: 11px; width: 4px; height: 4px; border-radius: 50%; background: var(--purple); }
-    .comparison-table { width: 100%; border-collapse: collapse; margin: 40px 0; font-size: 14px; }
-    .comparison-table th { text-align: left; padding: 12px 16px; background: var(--light); font-weight: 500; border-bottom: 2px solid var(--border); }
-    .comparison-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--gray); }
-    .comparison-table tr:last-child td { border-bottom: none; }
-    .check { color: #16a34a; font-weight: 500; }
-    .cross { color: #dc2626; }
-    .cta-box { background: var(--light); padding: 48px; margin: 60px 0; text-align: center; }
-    .cta-box h3 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; margin-bottom: 16px; }
-    .cta-box p { font-size: 16px; font-weight: 300; color: var(--gray); margin-bottom: 32px; }
-    .contact { background: var(--black); padding: 80px 48px; text-align: center; }
-    .contact h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 3vw, 40px); font-weight: 600; color: var(--white); margin-bottom: 16px; }
-    .contact p { font-size: 16px; font-weight: 300; color: rgba(250,250,250,0.5); margin-bottom: 32px; }
-    .contact a.btn-white { display: inline-block; padding: 14px 32px; background: var(--white); color: var(--black); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; }
-    footer { padding: 32px 48px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); }
-    footer .logo-img { width: 26px; height: 26px; }
-    footer .logo-primary { font-size: 15px; }
-    footer p { font-size: 13px; color: var(--gray); }
-    footer a { color: var(--gray); text-decoration: none; font-size: 13px; }
-    @media (max-width: 768px) {
-      nav { padding: 16px 24px; }
-      .page-hero { padding: 120px 24px 60px; }
-      .content { padding: 0 24px 60px; }
-      .contact { padding: 60px 24px; }
-      footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
-    }
-  </style>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0YXXYEN7YX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-0YXXYEN7YX');
-
-    document.addEventListener('click', function (e) {
-      var link = e.target.closest('a[href*="apps.shopify.com"]');
-      if (link) {
-        var url = new URL(link.href);
-        var campaign = url.searchParams.get('utm_campaign') || 'unknown';
-        gtag('event', 'install_click', {
-          campaign: campaign,
-          page_path: window.location.pathname,
-        });
-      }
-    });
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockwise vs Inventory Planner: Shopify Inventory Forecasting Comparison</title>
+<meta name="description" content="Comparing Stockwise and Inventory Planner for Shopify. See which inventory forecasting app is right for your store size and budget.">
+<link rel="canonical" href="https://vibestackapp.com/stockwise-vs-inventory-planner.html">
+<meta property="og:title" content="Stockwise vs Inventory Planner: Shopify Inventory Forecasting Comparison">
+<meta property="og:description" content="Comparing Stockwise and Inventory Planner for Shopify. See which inventory forecasting app is right for your store size and budget.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vibestackapp.com/stockwise-vs-inventory-planner.html">
+<meta property="og:image" content="https://vibestackapp.com/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="preload" href="libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0YXXYEN7YX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0YXXYEN7YX');</script>
 </head>
-<body>
-  <nav>
-    <a href="/" class="logo-link">
-      <img src="/logo.png" alt="Stockwise" class="logo-img">
-      <span class="logo-text">
-        <span class="logo-primary">Stockwise Reorder Solutions</span>
-        <span class="logo-sub">by VibeStack</span>
-      </span>
-    </a>
-    <a href="https://apps.shopify.com/vibe-stack-ai-back-office?utm_source=vibestackapp&utm_medium=website&utm_campaign=vs-inventory-planner" class="nav-link" target="_blank">Install free →</a>
-  </nav>
-
-  <div class="page-hero">
-    <p class="tag">Comparison</p>
-    <h1>Stockwise vs Inventory Planner</h1>
-    <p>Inventory Planner is a powerful forecasting tool for established brands. Stockwise is a faster, more affordable option for merchants who need accurate reorder recommendations without enterprise complexity.</p>
-    <a href="https://apps.shopify.com/vibe-stack-ai-back-office?utm_source=vibestackapp&utm_medium=website&utm_campaign=vs-inventory-planner" class="btn-primary" target="_blank">Try Stockwise free for 30 days →</a>
-  </div>
-
-  <div class="content">
-
-    <h2>Quick summary</h2>
-    <p>Inventory Planner is a well-regarded demand forecasting tool used by larger Shopify merchants. It offers sophisticated forecasting algorithms, purchase order management, and multi-channel support, starting around $99/month.</p>
-    <p>Stockwise is built for merchants who want accurate, actionable reorder recommendations without the price tag or setup complexity. It includes purchase orders, PDF export, offline sales blending, and automatic inventory updates on receipt, all for $29.99/month.</p>
-
-    <h2>Feature comparison</h2>
-    <table class="comparison-table">
-      <thead>
-        <tr>
-          <th>Feature</th>
-          <th>Stockwise</th>
-          <th>Inventory Planner</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Stockout predictions</td><td class="check">✓</td><td class="check">✓</td></tr>
-        <tr><td>Reorder quantity recommendations</td><td class="check">✓</td><td class="check">✓</td></tr>
-        <tr><td>Offline sales CSV import</td><td class="check">✓</td><td class="cross">✗</td></tr>
-        <tr><td>Blend Shopify + offline sales</td><td class="check">✓</td><td class="cross">✗</td></tr>
-        <tr><td>Purchase orders</td><td class="check">✓ included</td><td class="check">✓</td></tr>
-        <tr><td>PDF export</td><td class="check">✓</td><td class="cross">✗</td></tr>
-        <tr><td>Auto-update inventory on receipt</td><td class="check">✓</td><td class="cross">✗</td></tr>
-        <tr><td>Raw materials tracking</td><td class="cross">✗</td><td class="check">✓</td></tr>
-        <tr><td>70+ integrations</td><td class="cross">✗</td><td class="check">✓</td></tr>
-        <tr><td>Advanced forecasting algorithms</td><td class="cross">✗</td><td class="check">✓</td></tr>
-        <tr><td>Setup time</td><td>5 minutes</td><td>Hours to days</td></tr>
-        <tr><td>Free trial</td><td class="check">✓ 30 days</td><td class="check">✓ 14 days</td></tr>
-        <tr><td>Starting price</td><td>$29.99/month</td><td>~$99/month</td></tr>
-      </tbody>
-    </table>
-
-    <h2>Who should choose Stockwise</h2>
-    <ul>
-      <li>Merchants who want purchase orders, forecasting, and offline sales blending without enterprise complexity</li>
-      <li>Stores with sales outside Shopify that need blended forecasting</li>
-      <li>Merchants at an earlier stage who don't yet need raw materials or 70+ integrations</li>
-      <li>Stores looking for a significantly lower price point</li>
-    </ul>
-
-    <h2>Who should choose Inventory Planner</h2>
-    <ul>
-      <li>Established brands doing $1M+ revenue that need sophisticated demand models</li>
-      <li>Merchants who need raw materials tracking and deep ERP integrations</li>
-      <li>Stores selling across many channels who need unified multi-channel forecasting</li>
-    </ul>
-
-    <div class="cta-box">
-      <h3>Try Stockwise free for 30 days</h3>
-      <p>Install Stockwise and within 5 minutes you'll see your top stockout risks, recommended reorder quantities, and a full inventory forecast. Free during your trial.</p>
-      <a href="https://apps.shopify.com/vibe-stack-ai-back-office?utm_source=vibestackapp&utm_medium=website&utm_campaign=vs-inventory-planner" class="btn-primary" target="_blank">Install free on Shopify →</a>
-    </div>
-
-  </div>
-
-  <div class="contact">
-    <h2>Questions? Talk to the founder.</h2>
-    <p>Stefan built Stockwise and is happy to help you figure out if it's the right fit.</p>
-    <a href="mailto:stefan@vibestackapp.com" class="btn-white">stefan@vibestackapp.com</a>
-  </div>
-
-  <footer>
-    <a href="/" class="logo-link">
-      <img src="/logo.png" alt="Stockwise" class="logo-img">
-      <span class="logo-text">
-        <span class="logo-primary">Stockwise Reorder Solutions</span>
-      </span>
-    </a>
-    <div style="display: flex; gap: 24px;">
-      <a href="/stockwise-vs-stockie.html">vs Stockie</a>
-      <a href="/stockwise-vs-prediko.html">vs Prediko</a>
-      <a href="/stockwise-vs-assisty.html">vs Assisty</a>
-    </div>
-    <p>&copy; 2026 VibeStack. All rights reserved.</p>
-  </footer>
+<body class="page">
+<div class="top"><div class="wrap">
+<a class="brand" href="/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#1f35b5" d="M0 0h32v32H0z"/><path fill="#fff" d="M5 9h4v17H5zM11 15h4v11h-4zM17 21h4v5h-4z"/><path fill="#f8bccb" d="M23 6h4v20h-4z"/></svg>Stockwise</a>
+<nav aria-label="Main"><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="faq.html">FAQ</a><a href="partners.html">Partners</a><a href="mailto:stefan@stockwisereorder.com">Contact</a><a class="btn" href="https://apps.shopify.com/vibe-stack-ai-back-office?utm_source=stockwisereorder&amp;utm_medium=website&amp;utm_campaign=vs-inventory-planner">Install on Shopify</a></nav>
+</div></div>
+<main>
+<div class="hero"><div class="wrap"><h1>Stockwise vs Inventory Planner</h1><p class="lede">Inventory Planner by Sage is built for larger retailers selling on several channels. Stockwise is for small stores that want an answer quickly.</p></div></div>
+<div class="wrap"><div class="body"><h2>The short version</h2><p>Inventory Planner doesn't list a price on Shopify. You ask for a quote. It includes onboarding with an expert and connects to Amazon, QuickBooks, ShipBob and others.</p><p>Stockwise is $29.99 a month. You install it yourself and it works from your Shopify orders.</p><h2>Side by side</h2><table class="comparison-table"><thead><tr><th> </th><th>Stockwise</th><th>Inventory Planner</th></tr></thead><tbody><tr><td>Price</td><td>$29.99 a month</td><td>By quote</td></tr><tr><td>Setup</td><td>On your own</td><td>With an onboarding expert</td></tr><tr><td>Forecasting and purchase orders</td><td>Included</td><td>Included</td></tr><tr><td>Sales channels</td><td>Shopify, plus CSV import</td><td>Shopify, Amazon, WooCommerce and others</td></tr><tr><td>Accounting and fulfillment connections</td><td>No</td><td>Yes, including QuickBooks and ShipBob</td></tr><tr><td>Profitability by product</td><td>No</td><td>Yes</td></tr></tbody></table><p class="fine">Based on each app's own Shopify listing or pricing page on December 31, 2026. Prices change, so check before you buy.</p><h2>Choose Stockwise if</h2><ul><li>You want to start today without a sales call.</li><li>You run one or a few Shopify stores.</li><li>You want to know the price before you try it.</li></ul><h2>Choose Inventory Planner if</h2><ul><li>You sell through several channels and need them planned together.</li><li>You need profitability and cash flow reports.</li><li>You have someone whose job is buying.</li></ul><div class="cta-box"><h3>Try Stockwise free for 30 days</h3><p>See which of your products run out first and how much to order. Cancel from your Shopify admin at any time.</p><a class="btn" href="https://apps.shopify.com/vibe-stack-ai-back-office?utm_source=stockwisereorder&amp;utm_medium=website&amp;utm_campaign=vs-inventory-planner">Install on Shopify</a></div></div></div>
+<div class="alt sec"><div class="wrap two"><h2>Not sure it fits your store?</h2><p class="big">Stefan built Stockwise and is happy to help you figure out if it's the right fit.<br><a href="mailto:stefan@stockwisereorder.com">stefan@stockwisereorder.com</a></p></div></div>
+</main>
+<footer class="bottom"><div class="wrap">
+<div><a class="brand" href="/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#1f35b5" d="M0 0h32v32H0z"/><path fill="#fff" d="M5 9h4v17H5zM11 15h4v11h-4zM17 21h4v5h-4z"/><path fill="#f8bccb" d="M23 6h4v20h-4z"/></svg>Stockwise</a><p>Reorder forecasting and purchase orders for Shopify stores.<br>Boston, Massachusetts</p><p><a href="mailto:stefan@stockwisereorder.com">stefan@stockwisereorder.com</a></p></div>
+<ul><li><a href="faq.html">FAQ</a></li><li><a href="how-to-calculate-reorder-quantity-shopify.html">Reorder calculator</a></li><li><a href="best-stocky-alternatives.html">Stocky alternatives</a></li><li><a href="shopify-inventory-forecasting-offline-pos.html">Offline sales guide</a></li><li><a href="shopify-multi-store-inventory-sync.html">Multi-store sync</a></li></ul>
+<ul><li><a href="partners.html">Partners</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="stockwise-vs-stockie.html">vs Stockie</a></li><li><a href="stockwise-vs-prediko.html">vs Prediko</a></li><li><a href="stockwise-vs-assisty.html">vs Assisty</a></li><li><a href="stockwise-vs-inventory-planner.html">vs Inventory Planner</a></li></ul>
+<p class="legal">© 2026 Stockwise Reorder Solutions</p>
+</div></footer>
+<script src="site.js"></script>
 </body>
 </html>
