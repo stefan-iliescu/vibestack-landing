@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vibestackapp.com/sitemap.xml
+Sitemap: https://stockwisereorder.com/sitemap.xml
